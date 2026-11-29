@@ -1,117 +1,122 @@
 # Methodology
 
-## Climate Civic Action Advisor — Design Rationale and Equity Framework
+## Climate Civic Action Advisor: how it decides what to show you
+
+Transparency in civic tools is not optional. It is how a community decides whether to trust a tool. This page explains exactly how the advisor works, where its information comes from, and what it can't do.
+
+**Data last verified:** November 29, 2026
 
 -----
 
-## Overview
+## Why there is no AI in this version
 
-This document explains the design decisions behind the Climate Civic Action Advisor: how the AI prompt was constructed, why specific Philadelphia organizations were prioritized, how disability justice and accessibility were embedded, and what limitations the tool carries.
+The first version of this tool sent your words to an AI model and showed whatever it wrote back. That had two problems:
 
-Transparency in civic AI tools is not optional — it is a precondition for community trust.
+1. **It could not work on a public website.** The page called the AI service straight from your browser with no key, which only works inside the Claude.ai preview. On GitHub Pages it failed every time.
+2. **AI can make up phone numbers.** The old methodology admitted the model "may occasionally hallucinate organization details or contact information." For someone whose basement is flooding or whose power is off, a wrong number is not a small mistake.
 
------
-
-## Problem Framing
-
-Philadelphia’s climate vulnerabilities are well-documented and deeply inequitable:
-
-- **Urban heat islands** concentrate in neighborhoods with low tree canopy coverage, high impervious surface area, and older housing stock — neighborhoods that are disproportionately Black, Brown, low-income, and home to higher rates of Disabled residents.
-- **Stormwater flooding** follows the same geographic and demographic pattern, driven by aging combined sewer infrastructure and inadequate green infrastructure investment.
-- **Air quality** burdens cluster near industrial corridors, highways, and port facilities — again concentrated in the same neighborhoods.
-
-These are not separate issues. They compound each other and compound existing vulnerabilities. A resident who is chronically ill, heat-sensitive, or mobility-impaired faces the same climate burdens as their neighbors — plus additional layers of risk that standard civic tools rarely acknowledge.
-
-The advisor was built with this compounding in mind.
+So this version is a **guided advisor**. Every phone number, program, and link comes from a list a person checked by hand. Each one shows the page it came from and the date it was checked. Nothing you type leaves your browser.
 
 -----
 
-## AI Prompt Design
+## How it works
 
-The system prompt instructs the AI model to behave as a “knowledgeable neighbor” rather than a bureaucratic information retrieval system. Key design decisions:
+### 1. Lines (your concern)
 
-### 1. Tone: Neighborhood, Not Institution
+Concerns are organized like transit lines, each with its own color and letter:
 
-Standard civic information tools feel like FAQ pages. They answer questions but don’t meet people where they are. The prompt explicitly instructs Claude to validate the resident’s concern before providing resources — mirroring how a trusted community member would respond.
+| Line | Covers |
+|---|---|
+| **H** Heat Line | Extreme heat, no air conditioning, hot apartments |
+| **W** Water Line | Street flooding, basement backups, heavy rain |
+| **A** Air Line | Smoke, odors, dust, idling trucks, asthma |
+| **G** Green Line | Trees, shade, parks, greening your block |
+| **P** Power Line | Outages, shutoffs, no heat, high energy bills |
+| **C** Civic Line | Getting involved, organizing, changing policy |
 
-### 2. Specificity: Real Philly, Not Generic
+### 2. Matching your words
 
-The prompt names specific Philadelphia organizations and programs to ground responses in actual resources. Generic AI responses (“contact your local government”) erode trust and are useless. The prompt anchors responses to named entities with real contact pathways.
+When you describe what's happening, the advisor looks for keywords in English and Spanish (for example: *flood, basement, sewer, inundación, sótano*). Each match adds to a line's score. Two-word phrases count double. Phrases like *no heat*, *fix the heat*, or *heater* point to the Power Line, because they describe a cold home, not a heat wave. You always see the best match and up to two others, so you can choose.
 
-### 3. Accessibility as Default, Not Afterthought
+This is simple keyword matching, not language understanding. If it can't find a match, it says so and asks you to pick a line.
 
-The prompt includes an explicit instruction: *“Disability inclusion and accessibility matter. When relevant, note accessibility considerations for any actions you suggest.”* This ensures that meeting accessibility needs is embedded in every recommendation rather than treated as a special case.
+### 3. Transfer points (optional questions)
 
-### 4. Action Orientation
+Three questions change the route:
 
-The prompt requires 2–3 actions the resident can take *this week* — not “consider getting involved someday.” Civic tools that only describe problems without enabling action reinforce helplessness. The time-bounded framing pushes toward agency.
+- **Is this happening right now?** Adds safety steps and emergency numbers first.
+- **Do you rent or own?** Renters see landlord and tenant-rights steps (for example, the 68°F heat rule). Owners see repair and backwater valve programs. If you skip this question, you see both.
+- **Does anyone in your home** use powered medical equipment, is Disabled or has a condition made worse by heat or cold, is 60 or older, or rides SEPTA Access (paratransit)? These add steps like a utility medical certificate, an outage plan, daily check-ins, and the warning that **paratransit stops when SEPTA suspends buses for weather**.
 
-### 5. Plain Language
+Answers are saved only on your device.
 
-The prompt prohibits jargon. Climate and civic spaces are full of acronyms and insider language that exclude the people most affected. Plain language is an equity intervention.
+### 4. The route
 
------
+Each route has stops in three groups, in this order: **Right now**, **This week**, and **Connect with people**. Every stop names the specific resources to use, with tap-to-call phone numbers, email, website, a plain-language note, and its source.
 
-## Organization Curation Rationale
+### 5. Seasons
 
-Organizations referenced in the tool’s knowledge base were selected using the following criteria:
+Some programs depend on the calendar. The advisor checks today's date in your browser:
 
-|Criterion                |Rationale                                                         |
-|-------------------------|------------------------------------------------------------------|
-|**Philadelphia-specific**|Generic national orgs are less actionable for residents           |
-|**Resident-facing**      |Orgs must have a way for regular people to plug in                |
-|**Equity-focused**       |Priority given to orgs whose mission centers frontline communities|
-|**Accessibility record** |Where known, orgs with accessible programming were prioritized    |
-|**Active and current**   |Defunct or dormant orgs were excluded                             |
+- **Heat season** (October 1 to April 30): rentals must be able to reach 68°F.
+- **LIHEAP** heating help: open November 2, 2026 to April 23, 2027.
+- **TreePhilly** yard tree giveaways: spring (March to May) and fall (September to December).
 
-See <DATA_SOURCES.md> for the full documented list.
+Out-of-season stops still show, marked with a dashed label, so you can plan ahead.
 
------
+### 6. My plan
 
-## Philly Facts Feature
-
-The random Philadelphia civic trivia feature serves a dual purpose:
-
-1. **Humanization** — It interrupts the transactional pattern of a chat tool and reminds users this is a community-rooted product, not a generic chatbot.
-1. **Civic identity building** — Facts are selected to reinforce pride in Philadelphia’s civic and environmental history, not just trivia for its own sake.
-
-Facts are hardcoded (not AI-generated) to ensure accuracy and editorial control.
+Select "Add to my plan" on any stop. Your plan is saved on your device and can be printed or copied as text with every phone number included.
 
 -----
 
-## What This Tool Is Not
+## How resources were chosen
 
-**It is not a substitute for human relationships.** The orgs it references are run by real people doing real work. The tool’s job is to lower the barrier to finding them — not to replace them.
+| Criterion | Why |
+|---|---|
+| **Philadelphia-specific** | National hotlines are less useful than a local number that acts. |
+| **Resident-facing** | There has to be a way for a regular person to call, apply, or show up. |
+| **Equity-focused** | Priority to programs and groups centered on frontline communities. |
+| **Accessible** | TTY lines, ASL alerts, free delivery and planting, and accommodation requests are listed where they exist. |
+| **Verifiable** | Every entry links to the page its details came from. |
 
-**It is not a legal or medical advisor.** Responses should not be treated as authoritative guidance on individual health, legal, or financial situations related to climate impacts.
-
-**It is not a comprehensive database.** The organization list reflects the author’s knowledge and network as of the build date. It will have gaps. See <CONTRIBUTING.md> for how to suggest additions.
-
-**It does not have real-time data.** The tool does not pull live data on flood events, air quality readings, or heat advisories. For real-time information, see the resources listed in DATA_SOURCES.md.
-
------
-
-## Limitations and Known Gaps
-
-- The tool’s knowledge of Philadelphia organizations reflects the author’s network and is inherently incomplete. Communities in Northeast Philadelphia, Far Northeast, and some river wards may be underrepresented.
-- The AI model (Claude) may occasionally hallucinate organization details or contact information. Users should verify specifics directly with any organization before acting.
-- The tool is currently English-only. Philadelphia has significant Spanish-speaking, Chinese-speaking, and Vietnamese-speaking populations who deserve tools in their languages.
-- Accessibility of the tool itself: the current version has been built with keyboard navigation and screen reader compatibility as goals, but has not been formally audited by a Disabled user tester.
+Every entry is in [DATA_SOURCES.md](DATA_SOURCES.md), generated from `data/resources.js`.
 
 -----
 
-## Future Development
+## Station facts
 
-- [ ] Spanish language version
-- [ ] Integration with real-time AQI and heat advisory data (OpenAQ, NWS)
-- [ ] ZIP code–specific responses drawing from the Climate Burden Index
-- [ ] Formal accessibility audit with Disabled community testers
-- [ ] Organization database that can be community-updated without a code deploy
+Each route ends with one short, verifiable Philadelphia fact. Facts are hand-written, not generated, and chosen to build civic pride.
 
 -----
 
-## Author Note
+## What this tool is not
 
-This tool was built as part of the *Vibe Coding for Climate Justice* series — a practice of building civic technology quickly, publicly, and in service of Philadelphia’s frontline communities. It is imperfect by design and open to improvement by anyone.
+**It is not a substitute for people.** The organizations listed are run by people doing real work. The tool's job is to get you to them faster.
 
-*Nico Meyering, MPA — June 2026*
+**It is not legal, medical, or financial advice.** For your specific situation, call the program, a legal aid group like Community Legal Services, or your health care provider.
+
+**It is not live.** It doesn't pull real-time flood, air quality, or heat alerts. It links to the official sources that do, like ReadyPhiladelphia and AirNow.
+
+-----
+
+## Limitations and known gaps
+
+- The resource list reflects one person's research and network. Neighborhoods like the Far Northeast and the river wards may be underrepresented.
+- Programs change, especially funding-dependent ones like Built to Last. Each entry shows when it was last checked.
+- Keyword matching can miss unusual wording or slang.
+- English and Spanish only for now. Chinese and Vietnamese are planned.
+- Tested with automated checks and keyboard use, but not yet by Disabled testers using screen readers. See [ACCESSIBILITY.md](ACCESSIBILITY.md).
+
+-----
+
+## Future development
+
+- [ ] Chinese and Vietnamese
+- [ ] ZIP code lookups (nearest Neighborhood Energy Center, cooling center, Councilmember)
+- [ ] Formal accessibility review with Disabled community testers
+- [ ] A quarterly re-verification checklist for every resource
+
+-----
+
+*Nico Meyering, MPA. Part of the Vibe Coding for Climate Justice series. Built June 2026, rebuilt as a guided advisor November 2026.*

@@ -1,117 +1,89 @@
-# 🌿 Climate Civic Action Advisor
+# Climate Civic Action Advisor
 
-**A conversational civic tech tool connecting Philadelphia residents to climate resources, advocacy pathways, and community organizations — powered by AI.**
+**Tell us what's happening on your block. Get a route of real, hand-checked Philadelphia phone numbers, programs, and next steps for heat, flooding, air, trees, power, and getting involved.**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Tool-brightgreen)](https://meyeringn.github.io/climate-civic-advisor)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Made for Philly](https://img.shields.io/badge/Made%20for-Philadelphia%20🧡🖤-blue)](https://www.phila.gov)
+🔗 **Live tool:** https://meyeringn.github.io/climate-civic-advisor/
 
------
+![No AI](https://img.shields.io/badge/AI-none-111418)
+![Privacy](https://img.shields.io/badge/data-stays%20in%20your%20browser-111418)
+![Languages](https://img.shields.io/badge/languages-English%20%7C%20Espa%C3%B1ol-111418)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-## What It Does
-
-Philadelphia residents face compounding climate burdens — urban heat islands, stormwater flooding, poor air quality, tree canopy gaps — that fall disproportionately on low-income neighborhoods and Disabled communities. But navigating the city’s network of programs, commissions, and advocacy organizations is genuinely hard.
-
-The **Climate Civic Action Advisor** lets any resident describe a climate concern in plain language and receive:
-
-- A plain-language explanation of the climate issue they’re experiencing
-- 3–5 specific Philadelphia organizations, city programs, or commissions to engage with
-- 2–3 concrete next steps they can take this week
-- Accessibility considerations baked into every recommendation
-- Random Philadelphia civic trivia to keep it human
-
-It works like a knowledgeable neighbor — not a bureaucrat.
+**Data last verified:** November 29, 2026
 
 -----
 
-## Why This Exists
+## What it does
 
-This tool sits at the intersection of three principles:
+Philadelphia residents face compounding climate burdens, such as extreme heat, stormwater flooding, poor air, tree canopy gaps, and energy shutoffs. These fall hardest on low-income neighborhoods and on Disabled and chronically ill residents. The City and community groups offer real help, but finding the right number at the right moment is hard.
 
-1. **Climate equity is a disability justice issue.** Extreme heat, flooding, and air quality crises hit Disabled people and chronically ill residents hardest. Resources and action pathways must be accessible by design.
-1. **Civic participation requires on-ramps.** The barrier to engagement isn’t apathy — it’s opacity. This tool lowers that barrier.
-1. **AI should serve communities, not extract from them.** Every suggestion in this tool points outward — to real local organizations, real city programs, real humans doing the work.
+The advisor works like a transit map:
 
------
+1. **Describe what's happening** in your own words, in English or Spanish, or **pick a line**: Heat, Water, Air, Green, Power, or Civic.
+2. **Answer optional transfer-point questions:** Is it happening now? Do you rent or own? Does someone at home use powered medical equipment, live with a disability, is 60 or older, or ride paratransit?
+3. **Follow your route.** The stops are grouped as *Right now*, *This week*, and *Connect with people*. Each one has tap-to-call numbers, websites, and a note on where the information came from and when it was checked.
+4. **Save stops to My Plan,** then print it or copy it with every number included.
 
-## Tech Stack
+It also checks the calendar. For example, it tells you LIHEAP heating help is open through April 23, 2027, or that TreePhilly giveaways come back in spring.
 
-|Layer     |Tool                                                       |
-|----------|-----------------------------------------------------------|
-|Frontend  |React (via CDN, no build step)                             |
-|AI        |Anthropic Claude API (claude-sonnet-4-20250514)            |
-|Deployment|GitHub Pages                                               |
-|Data      |Hardcoded Philly org/resource knowledge base + AI synthesis|
+## Why this exists
 
-No database. No backend server. No tracking. Fully client-side except for the Anthropic API call.
+1. **Climate equity is disability justice.** Heat, flooding, and outages hit Disabled and chronically ill residents first and hardest. So the advisor includes medical certificates that stop utility shutoffs, outage planning for powered medical equipment, and the fact that SEPTA paratransit stops when buses stop for weather.
+2. **Civic participation needs on-ramps.** The barrier isn't apathy. It's opacity.
+3. **Tools should point outward.** Every stop leads to a real local program or a group doing the work.
 
------
+## Why no AI?
 
-## Project Structure
+The first version asked an AI model to write each answer. It couldn't work on a public website, and AI can make up phone numbers. For someone whose basement is flooding, a wrong number is not a small mistake. This version uses a verified list instead. See [methodology.md](methodology.md).
 
-```
-climate-civic-advisor/
-├── index.html          # Full deployable tool (React via CDN)
-├── README.md           # You are here
-├── METHODOLOGY.md      # AI prompt design, equity framing, org curation rationale
-├── DATA_SOURCES.md     # Every Philadelphia organization and program referenced
-├── CONTRIBUTING.md     # How orgs and residents can suggest additions
-└── LICENSE             # MIT
-```
+## Files
 
------
+| File | What it holds |
+|---|---|
+| `index.html` | The page: layout, styles, and rendering |
+| `data/resources.js` | Every resource and route stop, in English and Spanish, each with a source and a verified date |
+| `engine.js` | Keyword matching, route building, and season logic. No DOM, no network. |
+| `i18n.js` | Interface text |
+| `DATA_SOURCES.md` | Every resource and its source, generated from the data file |
+| `tests/engine.test.js` | Data and logic tests |
+| `AGENTS.md` | Ground rules for anyone, human or AI, changing this repo |
 
-## Running Locally
+No frameworks, no build step, no dependencies. Hosted on GitHub Pages.
 
-This tool requires an Anthropic API key passed via the browser. To run locally:
+## Update a resource
 
-1. Clone the repo:
-   
-   ```bash
-   git clone https://github.com/meyeringn/climate-civic-advisor.git
-   cd climate-civic-advisor
-   ```
-1. Open `index.html` in your browser. The tool uses the Anthropic API directly from the client — you’ll need a valid API key configured in the Claude.ai artifact environment, or modify the fetch call to include your key for local testing.
-1. For GitHub Pages deployment, push to `main` and enable Pages from the repo settings (root directory).
+1. Edit `data/resources.js`. Every entry needs a `source` link and a `verified` date.
+2. Run `node scripts/build-sources.js` to refresh `DATA_SOURCES.md`.
+3. Run `node --test tests/*.test.js`. The tests fail if a source is missing, a phone number is malformed, a stop points at a resource that doesn't exist, or the English text slips into person-first language.
 
------
+The tests also run on every pull request.
 
-## Deploying to GitHub Pages
+## Run locally
 
-1. Go to your repo → **Settings** → **Pages**
-1. Set source to **Deploy from a branch** → `main` → `/ (root)`
-1. Save. Your tool will be live at `https://meyeringn.github.io/climate-civic-advisor` within a few minutes.
+Open `index.html` in any browser. That's it.
 
------
+## Part of the Vibe Coding for Climate Justice series
 
-## Part of the Vibe Coding for Climate Justice Series
-
-This tool is part of a growing portfolio of civic tech projects built for Philadelphia and beyond:
-
-|Project                                                                            |Description                                                   |
-|-----------------------------------------------------------------------------------|--------------------------------------------------------------|
-|[CanopyWatch](https://github.com/meyeringn/canopywatch)                            |36-neighborhood Philadelphia tree canopy equity dashboard     |
-|[FloodRisk Philly](https://github.com/meyeringn/floodrisk-philly)                  |FEMA NFHL flood risk mapping tool                             |
-|[SustAInable](https://github.com/meyeringn/sustainable-heat)                       |XGBoost model predicting neighborhood heat illness risk by ZIP|
-|[UpLift](https://github.com/meyeringn/uplift-transit)                              |Predictive maintenance for SEPTA accessibility equipment      |
-|[Transit Carbon Calculator](https://github.com/meyeringn/transit-carbon-calculator)|Statewide PA transit emissions calculator                     |
-|[Climate Burden Index](https://github.com/meyeringn/climate-burden-index)          |Composite vulnerability index by Philadelphia ZIP code        |
-
------
+| Project | Description |
+|---|---|
+| [CanopyWatch](https://meyeringn.github.io/canopy-watch/) | Tree canopy, heat, and disability equity mapper |
+| [FloodRisk Philly](https://meyeringn.github.io/floodrisk-philly/) | FEMA flood risk for renters, with a Spanish toggle |
+| [ClimateRefuge Philly](https://meyeringn.github.io/climate-refuge-philly/) | Find a place to cool off or warm up |
+| [VitalGrid](https://meyeringn.github.io/vitalgrid/) | Powered medical equipment and outage vulnerability by ZIP |
+| [Transit Carbon Calculator](https://meyeringn.github.io/transit-carbon-calculator) | Transit emissions across 11 Pennsylvania agencies |
+| [PlainSpeak](https://meyeringn.github.io/plainspeak-policy-explainer/) | Plain-language policy explainer |
 
 ## Author
 
 **Nico Meyering, MPA**
 
-- Chairman, Philadelphia Mayor’s Commission on People with Disabilities
+- Chairman, Philadelphia Mayor's Commission on People with Disabilities
 - VP of Growth & Partnerships, Net Impact Philadelphia
 - Steering Committee, Transit Forward Philadelphia
-- Board Member, Disability Pride Pennsylvania
+- Board President, Disability Pride Pennsylvania
 
 [LinkedIn](https://linkedin.com/in/nicolasmeyering) · [GitHub](https://github.com/meyeringn)
 
------
-
 ## License
 
-MIT License — see <LICENSE> for details. Built for community use. Fork it, adapt it, deploy it for your city.
+MIT. See [LICENSE](LICENSE). Built for community use. Fork it, adapt it, deploy it for your city.
