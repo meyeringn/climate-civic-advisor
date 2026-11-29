@@ -10,7 +10,7 @@ This tool was built by one person with one network. Philadelphia is a city of 1.
 
 ### 1. Suggest an Organization or Resource
 
-If you know of a Philadelphia organization, city program, or community resource that should be included in this tool’s knowledge base, open a GitHub Issue with:
+If you know of a Philadelphia organization, city program, or community resource that should be included, open a GitHub Issue with:
 
 - **Organization name**
 - **Website or contact**
@@ -21,7 +21,7 @@ Use the issue title format: `[ORG] Organization Name — Brief description`
 
 ### 2. Report an Outdated or Incorrect Listing
 
-Organizations change. If a listing in <DATA_SOURCES.md> is outdated, defunct, or incorrect, open an Issue with the title format: `[FIX] Organization Name — what's wrong`
+Organizations change. If a listing in [DATA_SOURCES.md](DATA_SOURCES.md) is outdated, defunct, or incorrect, open an Issue with the title format: `[FIX] Organization Name — what's wrong`
 
 ### 3. Suggest a Philly Fact
 
@@ -36,7 +36,7 @@ Facts should be:
 
 ### 4. Translate the Tool
 
-Philadelphia has significant Spanish-speaking, Chinese-speaking, and Vietnamese-speaking communities. If you can help translate the interface or the AI system prompt into another language, please open a Pull Request or reach out directly.
+Philadelphia has significant Spanish-speaking, Chinese-speaking, and Vietnamese-speaking communities. The tool is in English and Spanish. If you can help add Chinese or Vietnamese, the interface text is in `i18n.js` and the resource text is in `data/resources.js`. Open a pull request or reach out directly.
 
 ### 5. Accessibility Audit
 
@@ -48,7 +48,8 @@ If you’re a developer and want to contribute code:
 
 1. Fork the repo
 1. Create a branch: `git checkout -b feature/your-feature-name`
-1. Make your changes
+1. Make your changes. Resource data lives in `data/resources.js`; every entry needs a `source` link and a `verified` date.
+1. Run `node scripts/build-sources.js` and `node --test tests/*.test.js`
 1. Open a PR with a clear description of what you changed and why
 
 -----
@@ -67,6 +68,6 @@ This is a community-rooted project. Contributors are expected to:
 ## Contact
 
 **Nico Meyering, MPA**
-[LinkedIn](https://linkedin.com/in/nicolasmeyering) · [GitHub](https://github.com/meyeringn)
+[LinkedIn](https://linkedin.com/in/nicolasmeyering) · [GitHub](https://github.com/meyeringn) · meyeringn@gmail.com
 
 This project is part of the *Vibe Coding for Climate Justice* series.
