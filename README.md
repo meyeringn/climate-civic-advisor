@@ -9,7 +9,9 @@
 ![Languages](https://img.shields.io/badge/languages-English%20%7C%20Espa%C3%B1ol-111418)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-**Data last verified:** November 29, 2026
+**Data last verified:** November 29, 2026 — a person re-checks phone numbers and programs by hand; every outside link is also checked automatically each week.
+
+[![Links](https://github.com/meyeringn/climate-civic-advisor/actions/workflows/links.yml/badge.svg)](https://github.com/meyeringn/climate-civic-advisor/actions/workflows/links.yml)
 
 -----
 
