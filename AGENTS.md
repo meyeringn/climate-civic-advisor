@@ -23,6 +23,7 @@ A free, browser-only guided advisor that connects Philadelphia residents to hand
 - `index.html`: rendering and styles
 - `scripts/build-sources.js`: regenerates `DATA_SOURCES.md`
 - `tests/engine.test.js`: run `node --test tests/*.test.js`
+- `scripts/check-links.mjs`: checks every outside link (runs weekly in `.github/workflows/links.yml`; needs network)
 
 ## Workflow
 

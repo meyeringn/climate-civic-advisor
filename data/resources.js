@@ -185,11 +185,11 @@
     },
     eca: {
       name: { en: "Energy Coordinating Agency (Heater Hotline and Neighborhood Energy Centers)", es: "Energy Coordinating Agency (Línea de Calefactores y Centros de Energía del Vecindario)" },
-      phones: [{ label: { en: "Heater Hotline (24/7 in winter)", es: "Línea de Calefactores (24/7 en invierno)" }, num: "(215) 609-1000" }],
+      phones: [{ label: { en: "Heater Hotline", es: "Línea de Calefactores (Heater Hotline)" }, num: "(215) 568-7190" }],
       url: "https://www.ecasavesenergy.org/",
-      note: { en: "Help with broken heaters for income-eligible households, plus help applying for bill assistance at a neighborhood center near you.", es: "Ayuda con calefactores dañados para hogares que califican por ingresos, y ayuda para solicitar asistencia con facturas en un centro cerca de ti." },
-      source: "https://www.pa211.org/agency/15515/50782/91105",
-      verified: VERIFIED
+      note: { en: "Free emergency heater repairs for income-eligible households, plus help applying for bill assistance at a neighborhood center near you. In cold weather you may reach an answering service; they will call you back.", es: "Reparaciones de emergencia gratuitas de calefactores para hogares que califican por ingresos, y ayuda para solicitar asistencia con facturas en un centro cerca de ti. Cuando hace frío puede contestar un servicio de mensajes; te devolverán la llamada." },
+      source: "https://www.phila.gov/services/water-gas-utilities/get-emergency-home-heater-repairs",
+      verified: "2026-11-30"
     },
     uesf: {
       name: { en: "Utility Emergency Services Fund", es: "Fondo de Servicios de Emergencia para Servicios Públicos (UESF)" },
