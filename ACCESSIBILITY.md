@@ -33,6 +33,7 @@ I'm a Disabled civic technologist, and I build this tool with Disabled people as
 |---|---|---|---|
 | Only English and Spanish | Chinese, Vietnamese, and other language speakers | Use your browser's translate feature. Phone numbers stay the same. | Planned |
 | Keyword matching can miss unusual wording | Anyone describing a concern in their own words | Pick a line directly in step 2 | By design |
+| The A− and A+ text-size buttons had spoken names that didn't include their visible text, so voice-control users couldn't say "click A plus" | Voice-control and some screen-reader users | Use the browser's own zoom | Fixed December 2026 |
 | Linked City and partner pages have their own accessibility | Everyone | Call the phone number instead, or ask the Office for People with Disabilities for an accommodation | Outside this tool |
 
 ## Report a barrier
@@ -42,4 +43,4 @@ I'm a Disabled civic technologist, and I build this tool with Disabled people as
 
 Tell me what you were trying to do, what happened, and what device, browser, or assistive technology you use. I aim to reply within 5 business days.
 
-**Last updated:** November 2026
+**Last updated:** December 2026
