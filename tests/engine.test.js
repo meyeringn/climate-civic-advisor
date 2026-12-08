@@ -131,3 +131,17 @@ test("DATA_SOURCES.md matches the data file", () => {
   const onDisk = fs.readFileSync(path.join(__dirname, "..", "DATA_SOURCES.md"), "utf8");
   assert.equal(onDisk, build(), "run: node scripts/build-sources.js");
 });
+
+test("the fridge card lists only real resources that have phone numbers", () => {
+  assert.ok(Array.isArray(D.FRIDGE) && D.FRIDGE.length >= 3);
+  const seen = new Set();
+  D.FRIDGE.forEach((g) => {
+    assert.ok(g.group.en && g.group.es, "fridge group needs both languages");
+    g.ids.forEach((id) => {
+      assert.ok(D.RESOURCES[id], `fridge: unknown resource ${id}`);
+      assert.ok((D.RESOURCES[id].phones || []).length > 0, `fridge: ${id} has no phone`);
+      assert.ok(!seen.has(id), `fridge: ${id} listed twice`); seen.add(id);
+    });
+  });
+  assert.equal(D.FRIDGE[0].ids[0], "911", "911 comes first");
+});
