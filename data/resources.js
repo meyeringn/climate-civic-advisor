@@ -427,7 +427,15 @@
     { en: "Pennsylvania Hospital, founded in 1751 by Benjamin Franklin and Dr. Thomas Bond, was the nation's first hospital.", es: "El Hospital de Pensilvania, fundado en 1751 por Benjamin Franklin y el Dr. Thomas Bond, fue el primer hospital del país." }
   ];
 
-  var data = { VERIFIED: VERIFIED, RESOURCES: RESOURCES, TOOLS: TOOLS, LINES: LINES, LENS_STOPS: LENS_STOPS, FACTS: FACTS };
+  // The printable fridge card: which resources it lists, in order. Numbers come from RESOURCES, so the card stays in sync.
+  var FRIDGE = [
+    { group: { en: "Emergency", es: "Emergencia" }, ids: ["911"] },
+    { group: { en: "City help", es: "Ayuda de la Ciudad" }, ids: ["philly311", "pwdHotline", "heatline", "readyPhila"] },
+    { group: { en: "Power and heat", es: "Luz y calefacción" }, ids: ["peco", "puc", "liheap", "eca", "uesf"] },
+    { group: { en: "Access and other help", es: "Accesibilidad y otra ayuda" }, ids: ["opd", "pa211"] }
+  ];
+
+  var data = { VERIFIED: VERIFIED, RESOURCES: RESOURCES, TOOLS: TOOLS, LINES: LINES, LENS_STOPS: LENS_STOPS, FACTS: FACTS, FRIDGE: FRIDGE };
   root.CCA_DATA = data;
   if (typeof module !== "undefined" && module.exports) module.exports = data;
 })(typeof window !== "undefined" ? window : globalThis);

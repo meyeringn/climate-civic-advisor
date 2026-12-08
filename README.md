@@ -25,6 +25,7 @@ The advisor works like a transit map:
 2. **Answer optional transfer-point questions:** Is it happening now? Do you rent or own? Does someone at home use powered medical equipment, live with a disability, is 60 or older, or ride paratransit?
 3. **Follow your route.** The stops are grouped as *Right now*, *This week*, and *Connect with people*. Each one has tap-to-call numbers, websites, and a note on where the information came from and when it was checked.
 4. **Save stops to My Plan,** then print it or copy it with every number included.
+5. **Print a fridge card:** a one-page, large-type list of the emergency numbers above, in English or Spanish, with blank lines to write in your own doctor, equipment supplier, pharmacy and a neighbor who checks on you. Every number on it comes from the same checked data as the routes.
 
 It also checks the calendar. For example, it tells you LIHEAP heating help is open through April 23, 2027, or that TreePhilly giveaways come back in spring.
 

@@ -150,6 +150,26 @@
   footer a{color:var(--sign-ink)}
   @media(max-width:560px){.route-head h2{font-size:1.6rem}section.panel{padding:1rem}.route-head{margin:-1rem -1rem 1rem}}
   @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  #fridge{display:none}
+  @media print{
+    body.print-fridge > *:not(#fridge){display:none!important}
+    body.print-fridge #fridge{display:block!important;color:#000;font-size:12pt;line-height:1.25}
+    #fridge h2{font-size:24pt;margin:0;border-bottom:4pt solid #000;padding-bottom:3pt}
+    #fridge .fr-sub{font-size:12pt;margin:3pt 0 6pt}
+    #fridge .fr-cols{columns:2;column-gap:18pt}
+    #fridge .fr-group{break-inside:avoid}
+    #fridge h3{font-size:11.5pt;text-transform:uppercase;letter-spacing:.06em;margin:6pt 0 2pt;border-bottom:2pt solid #000}
+    #fridge ul{list-style:none;margin:0;padding:0}
+    #fridge li{display:flex;justify-content:space-between;align-items:baseline;gap:8pt;padding:3pt 0;border-bottom:1pt solid #999;break-inside:avoid}
+    #fridge .fr-num{font-size:15pt;font-weight:700;white-space:nowrap}
+    #fridge .fr-lbl{font-size:10pt;display:block;font-weight:400}
+    #fridge .fr-911 .fr-num{font-size:26pt}
+    #fridge .fr-blank{columns:2;column-gap:18pt}
+    #fridge .fr-blank li{min-height:28pt;align-items:flex-start}
+    #fridge .fr-med{margin:8pt 0 0;padding:5pt 8pt;border:2pt solid #000;font-size:12pt}
+    #fridge .fr-foot{font-size:9.5pt;margin-top:6pt}
+    @page{margin:10mm 12mm}
+  }
   @media print{
     header.sign,.danger .wrap a,#find,#pick,#transfer,footer,.plan-toggle,.transfers,.fact,.plan-actions,.skip{display:none!important}
     body{background:#fff}
@@ -236,6 +256,7 @@
       <div id="plan"></div>
       <div class="row plan-actions">
         <button type="button" class="btn primary" id="print-plan" data-i18n="printPlan">Print my plan</button>
+        <button type="button" class="btn" id="print-fridge" data-i18n="printFridge">Print a fridge card</button>
         <button type="button" class="btn" id="copy-plan" data-i18n="copyPlan">Copy as text</button>
         <button type="button" class="btn" id="clear-plan" data-i18n="clearPlan">Clear plan</button>
       </div>
@@ -254,6 +275,8 @@
     <p data-i18n="series">Part of the Vibe Coding for Climate Justice series.</p>
   </div>
 </footer>
+
+<section id="fridge" aria-hidden="true"></section>
 
 <script src="data/resources.js"></script>
 <script src="engine.js"></script>
@@ -585,6 +608,46 @@
     });
     box.appendChild(ul);
   }
+  /* ---------- Fridge card (print only; every number comes from D.RESOURCES) ---------- */
+  function renderFridge() {
+    var box = $("fridge");
+    box.textContent = "";
+    box.appendChild(el("h2", "", t("fridgeTitle")));
+    box.appendChild(el("p", "fr-sub", t("fridgeSub")));
+    var cols = el("div", "fr-cols");
+    D.FRIDGE.forEach(function (g) {
+      var grp = el("div", "fr-group");
+      grp.appendChild(el("h3", "", L(g.group)));
+      var ul = el("ul", g.ids[0] === "911" ? "fr-911" : "");
+      g.ids.forEach(function (id) {
+        var r = D.RESOURCES[id];
+        var ph = r.phones[0], li = el("li"), left = el("span");
+        left.appendChild(el("strong", "", L(r.name)));
+        if (ph.label) left.appendChild(el("span", "fr-lbl", L(ph.label)));
+        if (r.phones[1] && id !== "peco") left.appendChild(el("span", "fr-lbl", L(r.phones[1].label) + ": " + r.phones[1].num));
+        li.appendChild(left);
+        li.appendChild(el("span", "fr-num", ph.num));
+        ul.appendChild(li);
+      });
+      grp.appendChild(ul);
+      cols.appendChild(grp);
+    });
+    box.appendChild(cols);
+    box.appendChild(el("h3", "", t("fridgeMine")));
+    var mine = el("ul", "fr-blank");
+    ["fridgeDoctor", "fridgeSupplier", "fridgePharmacy", "fridgeBuddy"].forEach(function (k) {
+      var li = el("li"); li.appendChild(el("strong", "", t(k))); li.appendChild(el("span", "fr-num", "")); mine.appendChild(li);
+    });
+    box.appendChild(mine);
+    box.appendChild(el("p", "fr-med", t("fridgeMed")));
+    box.appendChild(el("p", "fr-foot", tf("fridgeFoot", { d: fmtDate(D.VERIFIED) }) + " · meyeringn.github.io/climate-civic-advisor"));
+  }
+  $("print-fridge").addEventListener("click", function () {
+    renderFridge();
+    document.body.classList.add("print-fridge");
+    window.print();
+    setTimeout(function () { document.body.classList.remove("print-fridge"); }, 500);
+  });
   $("print-plan").addEventListener("click", function () {
     document.body.classList.add("print-plan");
     window.print();
