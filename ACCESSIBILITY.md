@@ -23,6 +23,7 @@ I'm a Disabled civic technologist, and I build this tool with Disabled people as
 
 ## How it's tested
 
+- **Automated, on every change:** before a change goes live, axe-core checks each page against WCAG 2.2 A and AA rules at phone (375px) and desktop (1280px) widths. Any failure is flagged on the pull request. [See the latest results](https://github.com/meyeringn/climate-civic-advisor/actions/workflows/accessibility.yml).
 - Automated checks: no unnamed buttons, no unlabeled inputs, no duplicate IDs, headings in order, and `lang` set correctly.
 - Rendered at desktop and phone widths, in high contrast and in Spanish.
 - **Manual review is not yet complete.** Planned next: keyboard-only use, NVDA and VoiceOver screen readers, and 200% zoom on a phone-width screen with Disabled community testers.
