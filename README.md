@@ -1,5 +1,7 @@
 # Climate Civic Action Advisor
 
+[![Tests](https://github.com/meyeringn/climate-civic-advisor/actions/workflows/tests.yml/badge.svg)](https://github.com/meyeringn/climate-civic-advisor/actions/workflows/tests.yml) [![Accessibility check](https://github.com/meyeringn/climate-civic-advisor/actions/workflows/accessibility.yml/badge.svg)](https://github.com/meyeringn/climate-civic-advisor/actions/workflows/accessibility.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/meyeringn/climate-civic-advisor/badge)](https://scorecard.dev/viewer/?uri=github.com/meyeringn/climate-civic-advisor) [![License](https://img.shields.io/github/license/meyeringn/climate-civic-advisor)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/meyeringn/climate-civic-advisor?label=release)](https://github.com/meyeringn/climate-civic-advisor/releases/latest)
+
 **Tell us what's happening on your block. Get a route of real, hand-checked Philadelphia phone numbers, programs, and next steps for heat, flooding, air, trees, power, and getting involved.**
 
 🔗 **Live tool:** https://meyeringn.github.io/climate-civic-advisor/
@@ -7,7 +9,6 @@
 ![No AI](https://img.shields.io/badge/AI-none-111418)
 ![Privacy](https://img.shields.io/badge/data-stays%20in%20your%20browser-111418)
 ![Languages](https://img.shields.io/badge/languages-English%20%7C%20Espa%C3%B1ol-111418)
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 **Data last verified:** November 29, 2026 — a person re-checks phone numbers and programs by hand; every outside link is also checked automatically each week.
 
