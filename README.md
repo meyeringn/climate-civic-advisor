@@ -1,5 +1,7 @@
 # Climate Civic Action Advisor
 
+> **This repository has moved and is archived (December 2026).** The advisor is now part of [Who Fixes This?](https://github.com/meyeringn/who-fixes-this/tree/main/climate), live at [meyeringn.github.io/who-fixes-this/climate](https://meyeringn.github.io/who-fixes-this/climate/). Phone numbers and programs are kept up to date there, not here.
+
 [![Tests](https://github.com/meyeringn/climate-civic-advisor/actions/workflows/tests.yml/badge.svg)](https://github.com/meyeringn/climate-civic-advisor/actions/workflows/tests.yml) [![Accessibility check](https://github.com/meyeringn/climate-civic-advisor/actions/workflows/accessibility.yml/badge.svg)](https://github.com/meyeringn/climate-civic-advisor/actions/workflows/accessibility.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/meyeringn/climate-civic-advisor/badge)](https://scorecard.dev/viewer/?uri=github.com/meyeringn/climate-civic-advisor) [![License](https://img.shields.io/github/license/meyeringn/climate-civic-advisor)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/meyeringn/climate-civic-advisor?label=release)](https://github.com/meyeringn/climate-civic-advisor/releases/latest)
 
 **Tell us what's happening on your block. Get a route of real, hand-checked Philadelphia phone numbers, programs, and next steps for heat, flooding, air, trees, power, and getting involved.**
